@@ -1,9 +1,8 @@
-21 Oct 2017 - Version 0.11 Build 50
+21 Oct 2017 - Version 0.11 Build 72
 * Support for texlive on Windows
 * New -exit switch to run in non-daemon mode
 
 23 Nov 2010 - Version 0.10 Build 46
-
 *   New: The clean-up commands now deletes auxiliary files from the tex file directory as well as the TexAux directory.
 *   New: Project built with Visual Studio 2010
 *   Fix: Due to a bug in MikTeX, the option 'preamble=no' caused TeX to fail with the error 'Not enough room in an internal buffer'.
