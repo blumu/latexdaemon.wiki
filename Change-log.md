@@ -1,5 +1,3 @@
-# Changelog
-
 21 Oct 2017 - Version 0.11 Build 50
 * Support for texlive on Windows
 * New -exit switch to run in non-daemon mode
