@@ -4,9 +4,10 @@ LaTeXDaemon simplifies and accelerate your LaTeX processing workflow. It runs si
 The tool works by silently monitoring your documents using efficient OS-based file system notifications. All your document files are monitored including dependencies such as auxiliary .tex files or .gif/.pdf graphics. The tool uses very little OS resources and only triggers a LaTeX recompilation when necessary. In particular preamble compilation only occurs if the preamble part of the .tex document is altered.
 
 # Quick start
-## Command line arguments
+
+## Command line usage
 Launching the program with no parameter gives you access to a command prompt REPL. Type `help` to see the list of commands available. For command-line usage information just type:
-``batch
+```batch
 latexdaemon.exe --help
 ```
 ## Running pdflatex
@@ -24,7 +25,7 @@ You can then open the generated postscript with Ghostview (if you have it instal
 ## Using the Beamer package
 Beamer is a very nice Latex package that provides a document class for generating slides. Since its source code is large it takes quite a while to compile a document which loads this package. This can easily gets annoying especially when you are working on your document and while editing you want to have a quick preview of the slides.
 LatexDaemon solves this problem: the preamble being precompiled by LatexDaemon, the compilation of your slides becomes very fast! There is, however, a small incompatibility between the beamer package and the precompilation mode of LatexDaemon (at least under the Miktex 2.5 distribution) that needs to be fixed in order to make things work:
-If you are producing your document with latex + dvips then you need to perform the following modification in the file pgfsys-dvips.def from the package pgf (used by beamer) located in 'C:\Program Files\MiKTeX 2.5\tex\generic\pgf\systemlayer'. 
+If you are producing your document with latex + dvips then you need to perform the following modification in the file pgfsys-dvips.def from the package pgf (used by beamer) located in `C:\Program Files\MiKTeX 2.5\tex\generic\pgf\systemlayer`. 
 
 Line number 18 of this file containing
 ```tex
@@ -62,3 +63,12 @@ So far the supported commands are:
 - `custom` run a custom command line specified with the '-custom' option
 - `rest` (default) do nothing."
 
+For example, if you run latexdaemon with the following options:
+```batch
+latexdaemon -afterjob=custom -custom="\"C:\Path with spaces\custom.cmd\"" c:\test\myfile.tex
+```
+Then after each compilation of `myfile.tex` the script `custom.cmd` will be called by latexdaemon with the following command:
+```batch
+"C:\Path with spaces\custom.cmd" c:\test\myfile.tex
+```
+An example of custom script file is provided [here](https://github.com/blumu/latexdaemon/blob/master/latexdaemon/custom.cmd).
